@@ -201,8 +201,8 @@
               </div>
               <p class="preview-flag" data-i18n="preview.label">Preview</p>
               <p class="mode-id" id="preview-id">code</p>
-              <h3 id="preview-title" data-i18n="code.title">A coding harness with a dynamic swarm</h3>
-              <p id="preview-text" data-i18n="code.p1">code is a coding harness for programming tasks. A dynamic agent swarm handles development work at different levels, so a task can be split by complexity.</p>
+              <h3 id="preview-title" data-i18n="code.title">Coding help for your projects</h3>
+              <p id="preview-text" data-i18n="code.p1">Code is for programming work. Describe the task, and Modequay helps you write and change code.</p>
             </div>
           </div>
         </div>
@@ -213,30 +213,28 @@
           <p class="section-kicker">03 / Modes</p>
           <h2 id="modes-title" data-i18n="modes.title">Three modes for different depths of development work</h2>
           <p class="section-lead" data-i18n="modes.lead">
-            code, codingflow, and openteam do different jobs: one handles dynamic coding collaboration, one adds reusable team orchestration, and one brings multiple agents to local computer use.
+            code, codingflow, and openteam do different jobs: coding work, reusable workflows, and local computer tasks.
           </p>
           <div class="mode-grid">
             <article class="card" id="code-mode">
               <span class="mode-id">code</span>
               <p class="dev-flag" data-i18n="dev.label">In development</p>
-              <h3 data-i18n="code.title">A coding harness with a dynamic swarm</h3>
+              <h3 data-i18n="code.title">Coding help for your projects</h3>
               <p data-i18n="code.p1">
-                code is a coding harness for programming tasks. A dynamic agent swarm handles development work at different levels, so a task can be split by complexity.
+                Code is for programming work. Describe the task, and Modequay helps you write and change code.
               </p>
-              <p data-i18n="code.dev">Code mode is in development. The notes below describe tested behavior.</p>
-              <div class="chip-row" data-i18n-aria="code.chipsAria" aria-label="code sub-modes">
+              <p data-i18n="code.dev">Code mode is in development.</p>
+              <div class="chip-row" data-i18n-aria="code.chipsAria" aria-label="code options">
                 <span class="chip">Fast</span>
                 <span class="chip">Slow</span>
                 <span class="chip">Plan</span>
               </div>
               <ul class="mode-points">
-                <li data-i18n="code.fast">Fast: executes directly, with no plan document and no review. It is meant for small changes, Q&amp;A, and quick bug fixes. There is no independent review.</li>
-                <li data-i18n="code.slow">Slow: executes, then an independent reviewer reads the files and runs tests. If the review fails, the work is sent back, for up to 2 rounds. The review verdict is shown separately. Review is skipped when only a question was asked and no files changed.</li>
-                <li data-i18n="code.plan">Plan: first writes a project brief covering goals, scope, architecture, files to change, and acceptance criteria for each step. After you click Execute, it works step by step with a live plan panel on the right, then a final review. It is meant for new features or small projects from scratch, and it is slower: a small CLI app took about 30 minutes in testing.</li>
-                <li data-i18n="code.levels">Each sub-mode has high, mid, and low levels.</li>
-                <li data-i18n="code.workspace">Commands run only inside the workspace, and only from an allowlist. Anything outside the workspace needs your approval.</li>
-                <li data-i18n="code.language">Agents reply in your language.</li>
-                <li data-i18n="code.swarm">In the dynamic multi-agent setup, the main agent starts sub-agents that work in parallel. Each sub-agent is shown in the sidebar.</li>
+                <li data-i18n="code.fast">Fast: quick, direct edits.</li>
+                <li data-i18n="code.slow">Slow: edits with an extra quality check.</li>
+                <li data-i18n="code.plan">Plan: plan first, then build.</li>
+                <li data-i18n="code.levels">Each option has an adjustable depth.</li>
+                <li data-i18n="code.swarm">Multiple agents can work in parallel.</li>
               </ul>
               <div class="shot-empty">
                 <div>
@@ -249,53 +247,31 @@
             <article class="card" id="codingflow-mode">
               <span class="mode-id">codingflow</span>
               <p class="dev-flag" data-i18n="dev.label">In development</p>
-              <h3 data-i18n="codingflow.title">Agent teams you can arrange and reuse</h3>
+              <h3 data-i18n="codingflow.title">Workflows you can build and reuse</h3>
               <p data-i18n="codingflow.p1">
-                codingflow fills a gap in code: code focuses on a dynamic agent swarm and does not cover agent reuse or static management. codingflow supports a router-based multi-agent system, aimed at collaboration that can actually be deployed.
+                codingflow lets you visually build and reuse your own multi-agent workflows on a canvas.
               </p>
-              <p data-i18n="codingflow.p2">
-                You can assemble your own agent team and arrange roles and handoff on a visual Coding Workflow canvas.
-              </p>
-              <p data-i18n="codingflow.dev">codingflow is in development. The notes below describe tested behavior.</p>
-              <ul class="mode-points">
-                <li data-i18n="codingflow.router">In the Router preset, Control/Router reads the task and dispatches it to Planner or Engineer. Engineer writes code with the same tools as Code mode. Reviewer runs tests and sends the work back if it fails, with a configurable retry limit. Control posts the completion message. The chat shows dispatch records such as “Router → Engineer”, and every tool call.</li>
-                <li data-i18n="codingflow.canvas">On the canvas, use + → Custom blank workflow, pick a folder, then drag 8 node types from the Library: Entry, Router, Planner, Engineer, Reviewer, Human approval, Command step, and End. Connect them with 6 link types: sequential handoff, conditional route, fan-out, join, bounded rework loop, and shared artifact. A validation bar shows specific errors live, and clicking an error jumps to the node. Workflows are saved per folder and can be reused.</li>
-              </ul>
+              <p data-i18n="codingflow.dev">codingflow is in development.</p>
               <div class="shot-empty">
                 <div>
                   <strong data-i18n="todo.label">TODO: To be added</strong>
-                  <span data-i18n="codingflow.shot">codingflow / Coding Workflow canvas screenshot</span>
+                  <span data-i18n="codingflow.shot">codingflow canvas screenshot</span>
                 </div>
               </div>
             </article>
 
-            <article class="card">
+            <article class="card" id="openteam-mode">
               <span class="mode-id">openteam</span>
-              <h3 data-i18n="openteam.title">Local computer-use with multiple agents</h3>
+              <p class="dev-flag" data-i18n="dev.label">In development</p>
+              <h3 data-i18n="openteam.title">Local computer tasks with multiple agents</h3>
               <p data-i18n="openteam.p1">
-                openteam lets multiple agents operate the local computer and provide a computer-use service. Collaboration happens in a multi-agent group chat, with clear role division and live progress.
+                openteam lets multiple agents help with work on your Mac.
               </p>
               <p data-i18n="openteam.p2">
-                It covers local operations beyond programming. Together with Q&amp;A, MCP control, and the coding modes, it forms a more complete development service.
+                You can follow the work in a group chat, with live progress.
               </p>
-              <p class="dev-flag" data-i18n="dev.label">In development</p>
-              <p data-i18n="openteam.dev">These openteam details describe the design in development. They are not presented as released.</p>
-              <ul class="mode-points">
-                <li data-i18n="openteam.access">Agents are designed to operate Mac apps through Accessibility: shortcuts, typing, running Terminal commands, and reading the output.</li>
-                <li data-i18n="openteam.safe1">Chat apps such as Slack, Messages, WeChat, and Mail are designed to stay closed unless the user names them in the task.</li>
-                <li data-i18n="openteam.safe2">In a window that is not confirmed as newly created, agents are designed not to select all, type, delete, or paste.</li>
-                <li data-i18n="openteam.safe3">Modequay's own window is designed to be excluded from agents' screenshots.</li>
-                <li data-i18n="openteam.chat1">In the group chat, a message is designed to go only to the member named at the start.</li>
-                <li data-i18n="openteam.chat2">Phrases such as “after” or “when X is done” are designed to order the steps and pass the previous result into the next member's brief.</li>
-                <li data-i18n="openteam.chat3">Unfinished work is designed to be reported honestly as failed.</li>
-                <li data-i18n="openteam.progress1">Live progress is designed as one line per member, updated in place, with the last 8 steps shown.</li>
-                <li data-i18n="openteam.progress2">When the work is done, that progress is designed to collapse to a one-line summary.</li>
-                <li data-i18n="openteam.progress3">A compact window is designed to show the task title, member steps, and a Stop button.</li>
-              </ul>
-              <div class="todo">
-                <strong data-i18n="todo.label">TODO: To be added</strong>
-                <p data-i18n="openteam.todo">The full local-action list and permission prompts still need team confirmation.</p>
-              </div>
+              <p data-i18n="openteam.dev">openteam is in development.</p>
+              <p data-i18n="openteam.allow">It works only within what you allow.</p>
               <div class="shot-empty">
                 <div>
                   <strong data-i18n="todo.label">TODO: To be added</strong>
@@ -410,15 +386,15 @@
               <li>
                 <span class="fit-n">03</span>
                 <div>
-                  <h3 data-i18n="fit.3.title">Use codingflow to fix and reuse a team</h3>
-                  <p data-i18n="fit.3.p">When work needs stable roles, reuse, and visual orchestration, move to codingflow and the Coding Workflow canvas.</p>
+                  <h3 data-i18n="fit.3.title">Use codingflow to build a reusable workflow</h3>
+                  <p data-i18n="fit.3.p">When you want a workflow you can arrange and use again, open codingflow and the canvas.</p>
                 </div>
               </li>
               <li>
                 <span class="fit-n">04</span>
                 <div>
-                  <h3 data-i18n="fit.4.title">Use openteam for local operations</h3>
-                  <p data-i18n="fit.4.p">When multiple agents need to operate the local computer, use openteam's group chat, role division, and live progress.</p>
+                  <h3 data-i18n="fit.4.title">Use openteam for local tasks</h3>
+                  <p data-i18n="fit.4.p">When multiple agents need to help with work on your Mac, use openteam.</p>
                 </div>
               </li>
             </ol>
