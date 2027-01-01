@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modequay</title>
+  <meta name="description" content="Modequay is a spare coding workspace for indie developers and everyday users who are not strong coders.">
+  <link rel="canonical" href="https://iosdeveloper26.github.io/Modequay/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Modequay">
+  <meta property="og:title" content="Modequay">
+  <meta property="og:description" content="Modequay is a spare coding workspace for indie developers and everyday users who are not strong coders.">
+  <meta property="og:url" content="https://iosdeveloper26.github.io/Modequay/">
+  <meta property="og:image" content="https://iosdeveloper26.github.io/Modequay/images/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Modequay">
+  <meta name="twitter:description" content="Modequay is a spare coding workspace for indie developers and everyday users who are not strong coders.">
+  <meta name="twitter:image" content="https://iosdeveloper26.github.io/Modequay/images/og.png">
+  <link rel="icon" href="images/modequay-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+  <script>
+    (function () {
+      var lang = "en";
+      try {
+        var query = new URLSearchParams(location.search).get("lang");
+        if (query === "zh" || query === "en") lang = query;
+        else {
+          var stored = localStorage.getItem("modequay-lang");
+          if (stored === "zh" || stored === "en") lang = stored;
+        }
+      } catch (e) {}
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.dataset.lang = lang;
+      if (lang === "zh") document.documentElement.classList.add("i18n-pending");
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <canvas id="agent-field" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="index.html">
+          <img src="images/modequay-mark.svg" alt="">
+          <span data-product-name>Modequay</span>
+        </a>
+        <div class="nav-links" id="site-nav">
+          <a href="#modes" data-i18n="nav.modes">Modes</a>
+          <a href="#preview" data-i18n="nav.preview">Preview</a>
+          <a href="#toolbar" data-i18n="nav.toolbar">Toolbar</a>
+          <a href="#fit" data-i18n="nav.fit">How it fits</a>
+          <a href="#news" data-i18n="nav.news">News</a>
+          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+          <a class="btn btn-primary" href="#get-started" data-i18n="nav.start">Get started</a>
+        </div>
+        <div class="nav-end">
+          <div class="lang-toggle" role="group" data-i18n-aria="lang.group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="zh" aria-pressed="false">中</button>
+          </div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="nav.open" aria-label="Open navigation">
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <header class="hero wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow" data-i18n="hero.eyebrow">For indie developers and everyday users</p>
+            <h1 data-product-name>Modequay</h1>
+            <p class="hero-audience" data-i18n="hero.audience">A good fit for indie developers, and for people who are not very comfortable writing code.</p>
+            <p class="hero-pitch" data-i18n="hero.pitch">A spare coding workspace for indie developers, and for everyday users who are not strong coders.</p>
+            <p class="hero-lead" data-i18n="hero.lead">
+              Modequay gathers common coding agents and harness features in one place, so Q&amp;A, MCP control, and programming stay orderly without a crowded interface.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" data-store-link href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-i18n="hero.store">View on the Mac App Store</a>
+              <a class="btn btn-ghost" href="#modes" data-i18n="hero.modes">See the three modes</a>
+            </div>
+            <p class="hero-note" data-i18n="hero.note">This page is a first-pass product introduction. Screenshots and docs are still unconfirmed.</p>
+            <p class="git-note" data-i18n="hero.git">Start without configuring git</p>
+            <p class="version-line">
+              <span class="dev-flag" data-i18n="dev.label">In development</span>
+              <span data-i18n="hero.version">Version 2.16 (17)</span>
+            </p>
+          </div>
+          <aside class="quay" aria-hidden="true">
+            <p class="quay-label" data-i18n="hero.quay">Three berths on one quay</p>
+            <div class="quay-berths">
+              <div class="quay-berth">
+                <span class="quay-node"></span>
+                <span class="quay-post"></span>
+                <span class="quay-name">code</span>
+              </div>
+              <div class="quay-berth">
+                <span class="quay-node"></span>
+                <span class="quay-post"></span>
+                <span class="quay-name">codingflow</span>
+              </div>
+              <div class="quay-berth">
+                <span class="quay-node"></span>
+                <span class="quay-post"></span>
+                <span class="quay-name">openteam</span>
+              </div>
+            </div>
+            <div class="quay-pier"></div>
+          </aside>
+        </div>
+        <div class="facts">
+          <p data-i18n="hero.stage">Requires macOS 26.3 or later. The current Mac App Store version is offered as Agent Butler Client. The 2.16 (17) release, renamed Modequay, is still in preparation and will update through the same store page after release.</p>
+          <div class="todo">
+            <strong data-i18n="todo.label">TODO: To be added</strong>
+            <p data-i18n="hero.release">Release date: TODO: To be added</p>
+          </div>
+        </div>
+      </header>
+
+      <section id="news" aria-labelledby="news-title">
+        <div class="wrap">
+          <p class="section-kicker">01 / News</p>
+          <h2 id="news-title" data-i18n="news.title">Latest news</h2>
+          <p class="news-note" data-i18n="news.lead">Notes from the current Mac App Store listing, which is still offered as Agent Butler Client. These items are product history, not a Modequay launch announcement.</p>
+          <ol class="news-list">
+            <li>
+              <a href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-store-link>
+                <time datetime="2026-11-20">2026-11-20</time>
+                <span><span class="news-version">[2.19 beta]</span><span data-i18n="news.1">Agent Butler has added the ability to control external plugins through MCP, allowing the app to extend its functionality</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-store-link>
+                <time datetime="2026-11-04">2026-11-04</time>
+                <span><span class="news-version">[2.18 beta]</span><span data-i18n="news.2">Layered agent workflow: coding with multiple agents that split program development and carry it out together</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/iosdeveloper26/html_apps">
+                <time datetime="2026-10-26">2026-10-26</time>
+                <span><span class="news-version">[2.17 beta]</span><span data-i18n="news.3">We release a Github Project that will have many apps generated by Agent Butler, also merge/coding are all did by Agent Butler. This project will be continuely updated.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-store-link>
+                <time datetime="2026-10-21">2026-10-21</time>
+                <span><span class="news-version">[2.17 beta]</span><span data-i18n="news.4">One-click git setup: configure git from the chat, create a same-named GitHub project, and merge local files</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-store-link>
+                <time datetime="2026-10-13">2026-10-13</time>
+                <span><span class="news-version">[2.16 beta]</span><span data-i18n="news.5">An in-app preview for code, PDF, and CAD, with one-click debug</span></span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="preview" aria-labelledby="preview-heading">
+        <div class="wrap">
+          <p class="section-kicker">02 / Preview</p>
+          <h2 id="preview-heading" data-i18n="preview.title">UI preview and mode introduction</h2>
+          <p class="section-lead" data-i18n="preview.lead">These screenshots come from the current Mac App Store listing. They are labelled as preview because the Modequay interface is still unconfirmed.</p>
+          <div class="preview-layout" id="mode-preview">
+            <figure class="preview-frame">
+              <div class="preview-stage">
+                <img class="is-on" src="images/web/02-code-write.png" alt="Preview of the current store app coding layout" data-i18n-alt="code.shotAlt">
+                <button class="preview-nav preview-prev" type="button" data-i18n-aria="preview.prev" aria-label="Previous mode">‹</button>
+                <button class="preview-nav preview-next" type="button" data-i18n-aria="preview.next" aria-label="Next mode">›</button>
+                <button class="preview-zoom" type="button" data-i18n-aria="preview.zoom" aria-label="View larger">+</button>
+              </div>
+              <div class="preview-dots" role="tablist" data-i18n-aria="preview.tabs" aria-label="Modes">
+                <button type="button" class="is-on" aria-label="code" aria-selected="true"></button>
+                <button type="button" aria-label="codingflow" aria-selected="false"></button>
+                <button type="button" aria-label="openteam" aria-selected="false"></button>
+              </div>
+              <figcaption class="preview-caption" id="preview-caption" data-i18n="code.shot">Preview of the current store app in a coding layout. The Modequay code mode UI is still unconfirmed.</figcaption>
+            </figure>
+            <dialog class="product-lightbox" id="product-lightbox">
+              <button class="product-lightbox-close" type="button" data-i18n="preview.close">Close</button>
+              <img alt="">
+            </dialog>
+            <div class="preview-copy">
+              <div class="preview-tabs" role="tablist" data-i18n-aria="preview.tabs" aria-label="Modes">
+                <button type="button" class="is-on">code</button>
+                <button type="button">codingflow</button>
+                <button type="button">openteam</button>
+              </div>
+              <p class="preview-flag" data-i18n="preview.label">Preview</p>
+              <p class="mode-id" id="preview-id">code</p>
+              <h3 id="preview-title" data-i18n="code.title">A coding harness with a dynamic swarm</h3>
+              <p id="preview-text" data-i18n="code.p1">code is a coding harness for programming tasks. A dynamic agent swarm handles development work at different levels, so a task can be split by complexity.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="modes" aria-labelledby="modes-title">
+        <div class="wrap">
+          <p class="section-kicker">03 / Modes</p>
+          <h2 id="modes-title" data-i18n="modes.title">Three modes for different depths of development work</h2>
+          <p class="section-lead" data-i18n="modes.lead">
+            code, codingflow, and openteam do different jobs: one handles dynamic coding collaboration, one adds reusable team orchestration, and one brings multiple agents to local computer use.
+          </p>
+          <div class="mode-grid">
+            <article class="card">
+              <span class="mode-id">code</span>
+              <h3 data-i18n="code.title">A coding harness with a dynamic swarm</h3>
+              <p data-i18n="code.p1">
+                code is a coding harness for programming tasks. A dynamic agent swarm handles development work at different levels, so a task can be split by complexity.
+              </p>
+              <div class="chip-row" data-i18n-aria="code.chipsAria" aria-label="code sub-modes">
+                <span class="chip">Fast</span>
+                <span class="chip">Slow</span>
+                <span class="chip">Plan</span>
+              </div>
+              <ul class="mode-points">
+                <li data-i18n="code.fast">Fast: writes code directly from the current request.</li>
+                <li data-i18n="code.slow">Slow: writes code, then checks the changes.</li>
+                <li data-i18n="code.plan">Plan: writes a plan first, then writes code and checks it.</li>
+                <li data-i18n="code.levels">Each mode has high, mid, and low levels for choosing how much the model reasons.</li>
+              </ul>
+              <p data-i18n="code.sandbox">Code works in the folder you choose, and the result appears in the conversation. In the Mac App Store version, Code runs in a sandbox and does not automatically install Node, uv, or gh.</p>
+              <figure class="shot">
+                <img src="images/web/02-code-write.png" alt="Preview of the current store app coding layout" data-i18n-alt="code.shotAlt">
+                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="code.shot">Preview of the current store app in a coding layout. The Modequay code mode UI is still unconfirmed.</span></figcaption>
+              </figure>
+            </article>
+
+            <article class="card">
+              <span class="mode-id">codingflow</span>
+              <h3 data-i18n="codingflow.title">Agent teams you can arrange and reuse</h3>
+              <p data-i18n="codingflow.p1">
+                codingflow fills a gap in code: code focuses on a dynamic agent swarm and does not cover agent reuse or static management. codingflow supports a router-based multi-agent system, aimed at collaboration that can actually be deployed.
+              </p>
+              <p data-i18n="codingflow.p2">
+                You can assemble your own agent team and arrange roles and handoff on a visual Coding Workflow canvas.
+              </p>
+              <div class="todo">
+                <strong data-i18n="todo.label">TODO: To be added</strong>
+                <p data-i18n="codingflow.todo">How the router assigns work, how teams are saved and reused, and how the Coding Workflow canvas is operated still need confirmed specs.</p>
+              </div>
+              <figure class="shot">
+                <img src="images/web/03-multi-agent.png" alt="Preview of the current store app workflow canvas" data-i18n-alt="codingflow.shotAlt">
+                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="codingflow.shot">Preview of the current store app workflow canvas. The Modequay codingflow UI is still unconfirmed.</span></figcaption>
+              </figure>
+            </article>
+
+            <article class="card">
+              <span class="mode-id">openteam</span>
+              <h3 data-i18n="openteam.title">Local computer-use with multiple agents</h3>
+              <p data-i18n="openteam.p1">
+                openteam lets multiple agents operate the local computer and provide a computer-use service. Collaboration happens in a multi-agent group chat, with clear role division and live progress.
+              </p>
+              <p data-i18n="openteam.p2">
+                It covers local operations beyond programming. Together with Q&amp;A, MCP control, and the coding modes, it forms a more complete development service.
+              </p>
+              <p class="dev-flag" data-i18n="dev.label">In development</p>
+              <p data-i18n="openteam.dev">These openteam details describe the design in development. They are not presented as released.</p>
+              <ul class="mode-points">
+                <li data-i18n="openteam.access">Agents are designed to operate Mac apps through Accessibility: shortcuts, typing, running Terminal commands, and reading the output.</li>
+                <li data-i18n="openteam.safe1">Chat apps such as Slack, Messages, WeChat, and Mail are designed to stay closed unless the user names them in the task.</li>
+                <li data-i18n="openteam.safe2">In a window that is not confirmed as newly created, agents are designed not to select all, type, delete, or paste.</li>
+                <li data-i18n="openteam.safe3">Modequay's own window is designed to be excluded from agents' screenshots.</li>
+                <li data-i18n="openteam.chat1">In the group chat, a message is designed to go only to the member named at the start.</li>
+                <li data-i18n="openteam.chat2">Phrases such as “after” or “when X is done” are designed to order the steps and pass the previous result into the next member's brief.</li>
+                <li data-i18n="openteam.chat3">Unfinished work is designed to be reported honestly as failed.</li>
+                <li data-i18n="openteam.progress1">Live progress is designed as one line per member, updated in place, with the last 8 steps shown.</li>
+                <li data-i18n="openteam.progress2">When the work is done, that progress is designed to collapse to a one-line summary.</li>
+                <li data-i18n="openteam.progress3">A compact window is designed to show the task title, member steps, and a Stop button.</li>
+              </ul>
+              <div class="todo">
+                <strong data-i18n="todo.label">TODO: To be added</strong>
+                <p data-i18n="openteam.todo">The full local-action list and permission prompts still need team confirmation.</p>
+              </div>
+              <figure class="shot">
+                <img src="images/web/04-open-team.png" alt="Preview of the current store app group chat" data-i18n-alt="openteam.shotAlt">
+                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="openteam.shot">Preview of the current store app group chat. The Modequay openteam UI is still unconfirmed.</span></figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="toolbar" aria-labelledby="toolbar-title">
+        <div class="wrap">
+          <p class="section-kicker">04 / Toolbar</p>
+          <h2 id="toolbar-title" data-i18n="toolbar.title">The toolbar handles everyday work across modes</h2>
+          <p class="section-lead" data-i18n="toolbar.lead">
+            Modes do the work. The toolbar keeps that work organized: plan ahead, manage extensions, and continue the same thread across modes.
+          </p>
+          <div class="tool-grid">
+            <article class="card">
+              <p class="dev-flag" data-i18n="dev.label">In development</p>
+              <h3 data-i18n="tasks.title">Scheduled tasks</h3>
+              <p data-i18n="tasks.dev">Scheduled tasks are in development. The notes below describe the design, not a released feature.</p>
+              <p data-i18n="tasks.p">Scheduled tasks are designed to be added quickly from the sidebar.</p>
+              <ul>
+                <li data-i18n="tasks.li1">Repeat rules are designed to include weekly on given weekdays, monthly on given dates, and every N days.</li>
+                <li data-i18n="tasks.li2">An editable confirmation card is designed to appear before a task is saved.</li>
+                <li data-i18n="tasks.li3">A failed task is designed to be marked, and it can be retried.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 data-i18n="skills.title">Skills and plugins</h3>
+              <p data-i18n="skills.p">Install and manage skills and plugins from a simple interface, so extensions do not live in scattered configuration.</p>
+              <p data-i18n="skills.confirm">You are asked to confirm before a plugin is installed.</p>
+              <ul>
+                <li data-i18n="skills.li1">Install and enable</li>
+                <li data-i18n="skills.li2">Review connected extensions</li>
+                <li data-i18n="skills.li3">Manage skills and plugins as needed</li>
+              </ul>
+              <div class="todo">
+                <strong data-i18n="todo.label">TODO: To be added</strong>
+                <p data-i18n="skills.todo">Supported skill and plugin formats and install sources still need documentation.</p>
+              </div>
+              <figure class="shot">
+                <img src="images/web/01-extensions.png" alt="Preview of the current store app extensions panel" data-i18n-alt="skills.shotAlt">
+                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="skills.shot">Preview of the current store app extensions panel.</span></figcaption>
+              </figure>
+            </article>
+
+            <article class="card">
+              <h3 data-i18n="sessions.title">Conversation management</h3>
+              <p data-i18n="sessions.p">Manage conversations across modes, so you can review, switch, and continue without losing context when the kind of work changes.</p>
+              <ul>
+                <li data-i18n="sessions.li1">View conversations across modes</li>
+                <li data-i18n="sessions.li2">Continue unfinished work</li>
+                <li data-i18n="sessions.li3">Organize history by mode</li>
+              </ul>
+              <div class="todo">
+                <strong data-i18n="todo.label">TODO: To be added</strong>
+                <p data-i18n="sessions.todo">Where conversations are stored, whether they sync, and whether they can be exported still need product confirmation.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="tool-grid">
+            <article class="card">
+              <p class="dev-flag" data-i18n="dev.label">In development</p>
+              <h3 data-i18n="shortcuts.title">Shortcuts</h3>
+              <p data-i18n="shortcuts.dev">Shortcut handling is in development. The notes below describe the design, not a released feature.</p>
+              <p data-i18n="shortcuts.p">Shortcuts are designed to be sent by physical key position, so they still work under Chinese input methods, and they do not require a focused text field.</p>
+            </article>
+            <article class="card">
+              <div class="todo">
+                <strong data-i18n="todo.label">TODO: To be added</strong>
+                <p data-i18n="toolbar.todo">Toolbar button specifics still need confirmation.</p>
+              </div>
+              <div class="shot-empty">
+                <div>
+                  <strong data-i18n="todo.label">TODO: To be added</strong>
+                  <span data-i18n="toolbar.shot">Toolbar screenshot</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="fit" aria-labelledby="fit-title">
+        <div class="wrap">
+          <p class="section-kicker">05 / How it fits</p>
+          <h2 id="fit-title" data-i18n="fit.title">How these parts become one service</h2>
+          <p class="section-lead" data-i18n="fit.lead">
+            The goal is not more entry points. It is to let Q&amp;A, MCP, coding, and local operations work in one order, with room to extend.
+          </p>
+          <div class="fit-grid">
+            <ol class="fit-steps">
+              <li>
+                <span class="fit-n">01</span>
+                <div>
+                  <h3 data-i18n="fit.1.title">Start with Q&amp;A and MCP</h3>
+                  <p data-i18n="fit.1.p">Begin with everyday questions and MCP control, and bring common tools into the same workspace.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fit-n">02</span>
+                <div>
+                  <h3 data-i18n="fit.2.title">Use Code for programming work</h3>
+                  <p data-i18n="fit.2.p">When you need to write code or change a project, open Code and choose Fast, Slow, or Plan.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fit-n">03</span>
+                <div>
+                  <h3 data-i18n="fit.3.title">Use codingflow to fix and reuse a team</h3>
+                  <p data-i18n="fit.3.p">When work needs stable roles, reuse, and visual orchestration, move to codingflow and the Coding Workflow canvas.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fit-n">04</span>
+                <div>
+                  <h3 data-i18n="fit.4.title">Use openteam for local operations</h3>
+                  <p data-i18n="fit.4.p">When multiple agents need to operate the local computer, use openteam's group chat, role division, and live progress.</p>
+                </div>
+              </li>
+            </ol>
+            <aside class="panel">
+              <h3 data-i18n="fit.panel.title">The toolbar runs through every mode</h3>
+              <p data-i18n="fit.panel.p1">Scheduled tasks handle planning ahead, skills and plugins handle extension, and conversation management carries work from one mode to the next.</p>
+              <p data-i18n="fit.panel.p2">Together they cover Q&amp;A, MCP control, and coding, and leave space for later extension.</p>
+              <div class="todo">
+                <strong data-i18n="todo.label">TODO: To be added</strong>
+                <p data-i18n="fit.todo">Which mode a user starts in, how modes switch, and what the default workflow is still need interaction notes.</p>
+              </div>
+              <div class="shot-empty">
+                <div>
+                  <strong data-i18n="todo.label">TODO: To be added</strong>
+                  <span data-i18n="fit.shot">Product overview screenshot or structure diagram</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap">
+          <p class="section-kicker">06 / Pricing</p>
+          <h2 id="pricing-title" data-i18n="pricing.title">Pricing</h2>
+          <p class="section-lead" data-i18n="pricing.lead">One subscription plan.</p>
+          <article class="card price-card">
+            <h3 data-i18n="pricing.plan">Modequay Pro</h3>
+            <p class="price"><span data-pricing-amount>US$9.00</span><span data-i18n="pricing.period">/month</span></p>
+            <p data-i18n="pricing.summary">Modequay Pro: US$9.00/month. The only subscription plan, billed monthly and renewed automatically. No free trial for now. You can cancel in your Apple account. If you previously bought this app for US$19.99, you keep all the features you already had. Cloud models are connected by you through Groq or a custom API, and model costs follow that provider's terms. The new price takes effect with the 2.16 (17) release. In other regions, the local price shown on the App Store applies.</p>
+            <p class="legal-links">
+              <a href="pricing.html" data-i18n="pricing.more">See pricing details</a>
+              <a data-terms-link href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="pricing.terms">Terms of Use</a>
+              <a href="privacy.html" data-i18n="pricing.privacy">Privacy</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="get-started" aria-labelledby="start-title">
+        <div class="wrap">
+          <div class="cta-band">
+            <p class="section-kicker">07 / Get started</p>
+            <h2 id="start-title" data-i18n-template="start.title">View Modequay on the Mac App Store</h2>
+            <p data-i18n="start.p">The current store listing still uses the Agent Butler Client name. The Modequay 2.16 (17) update will arrive on the same page after release.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" data-store-link href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-i18n="hero.store">View on the Mac App Store</a>
+              <a class="btn btn-ghost" href="#docs-todo" data-i18n="start.docs">Docs link pending</a>
+            </div>
+            <div class="todo" id="docs-todo">
+              <strong data-i18n="todo.label">TODO: To be added</strong>
+              <p data-i18n="start.todo">Docs are not linked yet. The current docs still use the previous product name.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="images/modequay-mark.svg" alt="">
+            <span data-product-name>Modequay</span>
+          </a>
+          <p data-i18n="footer.blurb">A spare coding workspace for indie developers and everyday users, built around coding agents and harness features.</p>
+        </div>
+        <div>
+          <h2 data-i18n="footer.explore">Explore</h2>
+          <a href="#modes" data-i18n="nav.modes">Modes</a>
+          <a href="#preview" data-i18n="nav.preview">Preview</a>
+          <a href="#toolbar" data-i18n="nav.toolbar">Toolbar</a>
+          <a href="#fit" data-i18n="nav.fit">How it fits</a>
+        </div>
+        <div>
+          <h2 data-i18n="footer.resources">Resources</h2>
+          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+          <a href="privacy.html" data-i18n="pricing.privacy">Privacy</a>
+          <a href="support.html" data-i18n="footer.support">Support</a>
+          <a data-terms-link href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="pricing.terms">Terms of Use</a>
+          <p class="version-line">
+            <span class="dev-flag" data-i18n="dev.label">In development</span>
+            <span data-app-version>2.16 (17)</span>
+          </p>
+          <p data-i18n="footer.changelog">Changelog: TODO: To be added</p>
+        </div>
+        <div>
+          <h2 data-i18n="footer.contactTitle">Contact</h2>
+          <a data-contact-link href="mailto:service26_app@hotmail.com">service26_app@hotmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="product.js"></script>
+  <script src="i18n.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
