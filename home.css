@@ -669,6 +669,11 @@ h2 {
   aspect-ratio: 16 / 10;
   background: #07080a;
 }
+.preview-placeholder {
+  position: absolute;
+  inset: 16px;
+  margin: 0;
+}
 .preview-stage img {
   position: absolute;
   inset: 0;

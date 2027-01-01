@@ -169,21 +169,25 @@
         <div class="wrap">
           <p class="section-kicker">02 / Preview</p>
           <h2 id="preview-heading" data-i18n="preview.title">UI preview and mode introduction</h2>
-          <p class="section-lead" data-i18n="preview.lead">These screenshots come from the current Mac App Store listing. They are labelled as preview because the Modequay interface is still unconfirmed.</p>
+          <p class="section-lead" data-i18n="preview.lead">Modequay screenshots are still placeholders. New captures will replace them later.</p>
           <div class="preview-layout" id="mode-preview">
             <figure class="preview-frame">
               <div class="preview-stage">
-                <img class="is-on" src="images/web/02-code-write.png" alt="Preview of the current store app coding layout" data-i18n-alt="code.shotAlt">
+                <div class="shot-empty preview-placeholder">
+                  <div>
+                    <strong data-i18n="todo.label">TODO: To be added</strong>
+                    <span id="preview-shot-label" data-i18n="code.shot">code mode screenshot</span>
+                  </div>
+                </div>
                 <button class="preview-nav preview-prev" type="button" data-i18n-aria="preview.prev" aria-label="Previous mode">‹</button>
                 <button class="preview-nav preview-next" type="button" data-i18n-aria="preview.next" aria-label="Next mode">›</button>
-                <button class="preview-zoom" type="button" data-i18n-aria="preview.zoom" aria-label="View larger">+</button>
               </div>
               <div class="preview-dots" role="tablist" data-i18n-aria="preview.tabs" aria-label="Modes">
                 <button type="button" class="is-on" aria-label="code" aria-selected="true"></button>
                 <button type="button" aria-label="codingflow" aria-selected="false"></button>
                 <button type="button" aria-label="openteam" aria-selected="false"></button>
               </div>
-              <figcaption class="preview-caption" id="preview-caption" data-i18n="code.shot">Preview of the current store app in a coding layout. The Modequay code mode UI is still unconfirmed.</figcaption>
+              <figcaption class="preview-caption" id="preview-caption" data-i18n="code.shot">code mode screenshot</figcaption>
             </figure>
             <dialog class="product-lightbox" id="product-lightbox">
               <button class="product-lightbox-close" type="button" data-i18n="preview.close">Close</button>
@@ -212,32 +216,39 @@
             code, codingflow, and openteam do different jobs: one handles dynamic coding collaboration, one adds reusable team orchestration, and one brings multiple agents to local computer use.
           </p>
           <div class="mode-grid">
-            <article class="card">
+            <article class="card" id="code-mode">
               <span class="mode-id">code</span>
+              <p class="dev-flag" data-i18n="dev.label">In development</p>
               <h3 data-i18n="code.title">A coding harness with a dynamic swarm</h3>
               <p data-i18n="code.p1">
                 code is a coding harness for programming tasks. A dynamic agent swarm handles development work at different levels, so a task can be split by complexity.
               </p>
+              <p data-i18n="code.dev">Code mode is in development. The notes below describe tested behavior.</p>
               <div class="chip-row" data-i18n-aria="code.chipsAria" aria-label="code sub-modes">
                 <span class="chip">Fast</span>
                 <span class="chip">Slow</span>
                 <span class="chip">Plan</span>
               </div>
               <ul class="mode-points">
-                <li data-i18n="code.fast">Fast: writes code directly from the current request.</li>
-                <li data-i18n="code.slow">Slow: writes code, then checks the changes.</li>
-                <li data-i18n="code.plan">Plan: writes a plan first, then writes code and checks it.</li>
-                <li data-i18n="code.levels">Each mode has high, mid, and low levels for choosing how much the model reasons.</li>
+                <li data-i18n="code.fast">Fast: executes directly, with no plan document and no review. It is meant for small changes, Q&amp;A, and quick bug fixes. There is no independent review.</li>
+                <li data-i18n="code.slow">Slow: executes, then an independent reviewer reads the files and runs tests. If the review fails, the work is sent back, for up to 2 rounds. The review verdict is shown separately. Review is skipped when only a question was asked and no files changed.</li>
+                <li data-i18n="code.plan">Plan: first writes a project brief covering goals, scope, architecture, files to change, and acceptance criteria for each step. After you click Execute, it works step by step with a live plan panel on the right, then a final review. It is meant for new features or small projects from scratch, and it is slower: a small CLI app took about 30 minutes in testing.</li>
+                <li data-i18n="code.levels">Each sub-mode has high, mid, and low levels.</li>
+                <li data-i18n="code.workspace">Commands run only inside the workspace, and only from an allowlist. Anything outside the workspace needs your approval.</li>
+                <li data-i18n="code.language">Agents reply in your language.</li>
+                <li data-i18n="code.swarm">In the dynamic multi-agent setup, the main agent starts sub-agents that work in parallel. Each sub-agent is shown in the sidebar.</li>
               </ul>
-              <p data-i18n="code.sandbox">Code works in the folder you choose, and the result appears in the conversation. In the Mac App Store version, Code runs in a sandbox and does not automatically install Node, uv, or gh.</p>
-              <figure class="shot">
-                <img src="images/web/02-code-write.png" alt="Preview of the current store app coding layout" data-i18n-alt="code.shotAlt">
-                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="code.shot">Preview of the current store app in a coding layout. The Modequay code mode UI is still unconfirmed.</span></figcaption>
-              </figure>
+              <div class="shot-empty">
+                <div>
+                  <strong data-i18n="todo.label">TODO: To be added</strong>
+                  <span data-i18n="code.shot">code mode screenshot</span>
+                </div>
+              </div>
             </article>
 
-            <article class="card">
+            <article class="card" id="codingflow-mode">
               <span class="mode-id">codingflow</span>
+              <p class="dev-flag" data-i18n="dev.label">In development</p>
               <h3 data-i18n="codingflow.title">Agent teams you can arrange and reuse</h3>
               <p data-i18n="codingflow.p1">
                 codingflow fills a gap in code: code focuses on a dynamic agent swarm and does not cover agent reuse or static management. codingflow supports a router-based multi-agent system, aimed at collaboration that can actually be deployed.
@@ -245,14 +256,17 @@
               <p data-i18n="codingflow.p2">
                 You can assemble your own agent team and arrange roles and handoff on a visual Coding Workflow canvas.
               </p>
-              <div class="todo">
-                <strong data-i18n="todo.label">TODO: To be added</strong>
-                <p data-i18n="codingflow.todo">How the router assigns work, how teams are saved and reused, and how the Coding Workflow canvas is operated still need confirmed specs.</p>
+              <p data-i18n="codingflow.dev">codingflow is in development. The notes below describe tested behavior.</p>
+              <ul class="mode-points">
+                <li data-i18n="codingflow.router">In the Router preset, Control/Router reads the task and dispatches it to Planner or Engineer. Engineer writes code with the same tools as Code mode. Reviewer runs tests and sends the work back if it fails, with a configurable retry limit. Control posts the completion message. The chat shows dispatch records such as “Router → Engineer”, and every tool call.</li>
+                <li data-i18n="codingflow.canvas">On the canvas, use + → Custom blank workflow, pick a folder, then drag 8 node types from the Library: Entry, Router, Planner, Engineer, Reviewer, Human approval, Command step, and End. Connect them with 6 link types: sequential handoff, conditional route, fan-out, join, bounded rework loop, and shared artifact. A validation bar shows specific errors live, and clicking an error jumps to the node. Workflows are saved per folder and can be reused.</li>
+              </ul>
+              <div class="shot-empty">
+                <div>
+                  <strong data-i18n="todo.label">TODO: To be added</strong>
+                  <span data-i18n="codingflow.shot">codingflow / Coding Workflow canvas screenshot</span>
+                </div>
               </div>
-              <figure class="shot">
-                <img src="images/web/03-multi-agent.png" alt="Preview of the current store app workflow canvas" data-i18n-alt="codingflow.shotAlt">
-                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="codingflow.shot">Preview of the current store app workflow canvas. The Modequay codingflow UI is still unconfirmed.</span></figcaption>
-              </figure>
             </article>
 
             <article class="card">
@@ -282,10 +296,12 @@
                 <strong data-i18n="todo.label">TODO: To be added</strong>
                 <p data-i18n="openteam.todo">The full local-action list and permission prompts still need team confirmation.</p>
               </div>
-              <figure class="shot">
-                <img src="images/web/04-open-team.png" alt="Preview of the current store app group chat" data-i18n-alt="openteam.shotAlt">
-                <figcaption><span class="preview-flag" data-i18n="preview.label">Preview</span> <span data-i18n="openteam.shot">Preview of the current store app group chat. The Modequay openteam UI is still unconfirmed.</span></figcaption>
-              </figure>
+              <div class="shot-empty">
+                <div>
+                  <strong data-i18n="todo.label">TODO: To be added</strong>
+                  <span data-i18n="openteam.shot">openteam group chat and progress screenshot</span>
+                </div>
+              </div>
             </article>
           </div>
         </div>
