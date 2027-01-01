@@ -149,14 +149,15 @@
     var root = document.getElementById("mode-preview");
     if (!root) return;
     var slides = [
-      { src: "images/web/02-code-write.png", titleKey: "code.title", textKey: "code.p1", altKey: "code.shotAlt", captionKey: "code.shot", id: "code" },
-      { src: "images/web/03-multi-agent.png", titleKey: "codingflow.title", textKey: "codingflow.p1", altKey: "codingflow.shotAlt", captionKey: "codingflow.shot", id: "codingflow" },
-      { src: "images/web/04-open-team.png", titleKey: "openteam.title", textKey: "openteam.p1", altKey: "openteam.shotAlt", captionKey: "openteam.shot", id: "openteam" }
+      { titleKey: "code.title", textKey: "code.p1", captionKey: "code.shot", id: "code" },
+      { titleKey: "codingflow.title", textKey: "codingflow.p1", captionKey: "codingflow.shot", id: "codingflow" },
+      { titleKey: "openteam.title", textKey: "openteam.p1", captionKey: "openteam.shot", id: "openteam" }
     ];
     var stage = root.querySelector(".preview-stage");
     var titleEl = document.getElementById("preview-title");
     var textEl = document.getElementById("preview-text");
     var captionEl = document.getElementById("preview-caption");
+    var shotLabelEl = document.getElementById("preview-shot-label");
     var idEl = document.getElementById("preview-id");
     var dots = root.querySelectorAll(".preview-dots button");
     var tabs = root.querySelectorAll(".preview-tabs button");
@@ -177,25 +178,8 @@
       if (titleEl) titleEl.textContent = fill(copy[slide.titleKey] || "");
       if (textEl) textEl.textContent = fill(copy[slide.textKey] || "");
       if (captionEl) captionEl.textContent = fill(copy[slide.captionKey] || "");
+      if (shotLabelEl) shotLabelEl.textContent = fill(copy[slide.captionKey] || "");
       if (idEl) idEl.textContent = slide.id;
-      var current = stage.querySelector("img.is-on");
-      if (!(current && current.getAttribute("src") === slide.src)) {
-        var incoming = document.createElement("img");
-        incoming.src = slide.src;
-        incoming.alt = fill(copy[slide.altKey] || "");
-        stage.appendChild(incoming);
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { incoming.classList.add("is-on"); });
-        });
-        if (current) {
-          current.classList.remove("is-on");
-          window.setTimeout(function () {
-            if (current.parentNode) current.remove();
-          }, reduce ? 0 : 280);
-        }
-      } else if (current) {
-        current.alt = fill(copy[slide.altKey] || "");
-      }
       dots.forEach(function (dot, i) {
         var on = i === index;
         dot.classList.toggle("is-on", on);
@@ -221,31 +205,8 @@
     tabs.forEach(function (tab, i) {
       tab.addEventListener("click", function () { show(i); });
     });
-    var dialog = document.getElementById("product-lightbox");
-    var dialogImg = dialog && dialog.querySelector("img");
     root.addEventListener("mouseenter", function () { window.clearInterval(timer); });
     root.addEventListener("mouseleave", function () { if (!zooming) arm(); });
-    if (dialog && dialogImg) {
-      root.querySelector(".preview-zoom").addEventListener("click", function () {
-        var current = stage.querySelector("img.is-on");
-        if (!current) return;
-        zooming = true;
-        window.clearInterval(timer);
-        dialogImg.src = current.getAttribute("src");
-        dialogImg.alt = current.alt;
-        dialog.showModal();
-      });
-      dialog.querySelector(".product-lightbox-close").addEventListener("click", function () {
-        dialog.close();
-      });
-      dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) dialog.close();
-      });
-      dialog.addEventListener("close", function () {
-        zooming = false;
-        arm();
-      });
-    }
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) window.clearInterval(timer);
       else arm();

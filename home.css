@@ -346,49 +346,33 @@ html[lang="zh-CN"] .brand {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.quay-berths {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s2);
-  align-items: end;
-  min-height: 168px;
+.constellation {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.quay-berth {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s1);
+.sky-star {
+  fill: rgba(243, 241, 235, 0.28);
 }
-.quay-node {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--text);
-  box-shadow: 0 0 0 6px rgba(243, 241, 235, 0.06);
+.constellation-line {
+  fill: none;
+  stroke: rgba(198, 165, 106, 0.55);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.quay-berth:nth-child(2) .quay-node {
-  width: 18px;
-  height: 18px;
-  background: var(--accent);
-  box-shadow: 0 0 0 8px var(--accent-dim);
+.mode-star {
+  fill: #f3f1eb;
+  filter: drop-shadow(0 0 6px rgba(243, 241, 235, 0.28));
 }
-.quay-post {
-  width: 1px;
-  background: linear-gradient(180deg, var(--accent), rgba(198, 165, 106, 0.15));
+.mode-star.is-lead {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(198, 165, 106, 0.45));
 }
-.quay-berth:nth-child(1) .quay-post { height: 56px; }
-.quay-berth:nth-child(2) .quay-post { height: 88px; }
-.quay-berth:nth-child(3) .quay-post { height: 64px; }
-.quay-name {
+.mode-label {
+  fill: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-.quay-pier {
-  height: 2px;
-  margin-top: var(--s2);
-  background: var(--accent);
-  border-radius: 2px;
+  font-size: 11px;
 }
 
 .facts {
@@ -685,6 +669,11 @@ h2 {
   aspect-ratio: 16 / 10;
   background: #07080a;
 }
+.preview-placeholder {
+  position: absolute;
+  inset: 16px;
+  margin: 0;
+}
 .preview-stage img {
   position: absolute;
   inset: 0;
@@ -868,6 +857,7 @@ footer {
   .hero { padding-top: var(--s6); }
   section { padding: var(--s8) 0; }
   .hero h1 { font-size: clamp(2.8rem, 16vw, 4.2rem); }
+  .mode-label { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
